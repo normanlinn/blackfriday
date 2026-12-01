@@ -20,9 +20,10 @@ inflated "was" prices get flagged.
   tech, fitness & travel, gaming, home & furniture, smart home, toys & kids, outdoor &
   camping and pet supplies — from Zara, H&M, Uniqlo, Nike, Adidas and Levi’s to Costco, Apple,
   IKEA and Chewy. Prices are Black Friday 2026 estimates.
-- **Real product photos** – 42 hand-checked, freely licensed photos from Wikimedia Commons,
-  credited in the product view and in [PHOTO_CREDITS.md](PHOTO_CREDITS.md). Items without a
-  matching photo use a category photo.
+- **Product photos for 131 of 148 deals** – 89 official retailer photos, linked from each
+  store's own image servers (never copied into this repo), plus 42 hand-checked, freely
+  licensed Wikimedia Commons photos credited in [PHOTO_CREDITS.md](PHOTO_CREDITS.md). If a
+  retailer moves or blocks an image, the card falls back to a bundled photo automatically.
 - **Deal intelligence** – all-time-low, verified-drop and fake-markdown verdicts with
   12-month charts.
 - **Shop by brand** – every store as a tile with its deal count and best discount; one tap

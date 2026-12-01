@@ -67,6 +67,7 @@ import {
   formatCurrency,
   getDiscountPercent,
   getProductImageSrc,
+  handleProductImageError,
   getSavingsAmount,
   getVerdictMeta,
 } from '@/utils/deals';
@@ -1044,6 +1045,7 @@ export default function HomePage() {
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
                                     src={getProductImageSrc(item)}
+                                    onError={(e) => handleProductImageError(e, item)}
                                     alt={item.name}
                                     className="sugg-item-thumb"
                                   />

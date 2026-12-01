@@ -4,6 +4,10 @@ export interface ProductPhoto {
   artist: string;
   license: string;
   source: string;
+  /** Where the photo was found; defaults to Wikimedia Commons. */
+  via?: string;
+  /** True when the photo shows a similar item rather than this exact product. */
+  representative?: boolean;
 }
 
 export const PRODUCT_PHOTOS: Record<string, ProductPhoto> = {

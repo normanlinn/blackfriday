@@ -1,5 +1,11 @@
 # Photo credits
 
+## Retailer photos
+
+89 product images are official retailer photos, displayed by linking to each store's own image servers (see `src/data/storePhotos.ts`). They remain the property of their owners and are not stored in this repository.
+
+## Freely licensed photos
+
 Product photos come from [Wikimedia Commons](https://commons.wikimedia.org) under the licenses listed. Each was checked by hand to show the product itself or a brand-neutral equivalent. Products without a matching photo use a category photo.
 
 | Product | Source | Author | License |

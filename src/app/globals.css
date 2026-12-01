@@ -4464,3 +4464,26 @@ main *,
 .pc-media-bottom .category-pill {
   color: #f6efe8 !important;
 }
+
+/* Retailer studio photos: whole product on a soft studio backdrop */
+.pc-media-frame.is-studio {
+  background: radial-gradient(120% 100% at 50% 40%, #ffffff, #f1ede8);
+}
+.pc-media-frame.is-studio .pc-media-img {
+  object-fit: contain;
+  padding: 10px 10px 34px;
+}
+.pc-media-frame.is-studio .pc-media-overlay {
+  opacity: 0.35;
+}
+.modal-product-photo:has(img[src^='http']) {
+  background: radial-gradient(120% 100% at 50% 40%, #ffffff, #f1ede8);
+}
+.modal-product-photo img[src^='http'] {
+  object-fit: contain;
+}
+.rec-thumb-img[src^='http'],
+.sugg-item-thumb[src^='http'] {
+  object-fit: contain;
+  background: #fff;
+}

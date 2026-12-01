@@ -14,6 +14,8 @@ import {
   formatCurrency,
   getDiscountPercent,
   getProductImageSrc,
+  getStorePhoto,
+  handleProductImageError,
   getSavingsAmount,
   getVerdictMeta,
 } from '@/utils/deals';
@@ -41,7 +43,6 @@ export function ProductCard({
   onAssignShopper,
   onOpenDetail,
 }: ProductCardProps) {
-  const [imgFallback, setImgFallback] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
   const { ref, inView } = useInView<HTMLElement>();
 
@@ -74,9 +75,9 @@ export function ProductCard({
         ? 'audience-me'
         : 'audience-shared';
 
-  const imgSrc = imgFallback
-    ? './products/tech-audio.jpg'
-    : getProductImageSrc(product);
+  const imgSrc = getProductImageSrc(product);
+  // Retailer photos are studio shots on white; show them whole, not cropped.
+  const isStudio = Boolean(getStorePhoto(product.id));
 
   return (
     <article
@@ -87,7 +88,7 @@ export function ProductCard({
     >
       {/* Editorial Product Photo */}
       <div
-        className="pc-media-frame"
+        className={`pc-media-frame ${isStudio ? 'is-studio' : ''}`}
         onClick={() => onOpenDetail(product)}
         role="button"
         tabIndex={0}
@@ -107,8 +108,8 @@ export function ProductCard({
           loading="lazy"
           decoding="async"
           onLoad={() => setImgLoaded(true)}
-          onError={() => {
-            setImgFallback(true);
+          onError={(e) => {
+            handleProductImageError(e, product);
             setImgLoaded(true);
           }}
         />

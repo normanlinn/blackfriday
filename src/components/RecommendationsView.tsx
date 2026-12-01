@@ -21,6 +21,7 @@ import {
   formatCurrency,
   getDiscountPercent,
   getProductImageSrc,
+  handleProductImageError,
   getVerdictMeta,
 } from '@/utils/deals';
 
@@ -170,7 +171,13 @@ export function RecommendationsView({
                 >
                   <div className="rec-thumb-wrap" onClick={() => onOpenDetail(item)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onOpenDetail(item); }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={getProductImageSrc(item)} alt={item.name} className="rec-thumb-img" loading="lazy" />
+                    <img
+                      src={getProductImageSrc(item)}
+                      alt={item.name}
+                      className="rec-thumb-img"
+                      loading="lazy"
+                      onError={(e) => handleProductImageError(e, item)}
+                    />
                   </div>
                   <div className="rec-card-top">
                     <span className="store-pill">{item.storeName}</span>

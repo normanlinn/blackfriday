@@ -23,6 +23,8 @@ import {
   getDiscountPercent,
   getPhotoCredit,
   getProductImageSrc,
+  getStorePhoto,
+  handleProductImageError,
   getSavingsAmount,
   getVerdictMeta,
 } from '@/utils/deals';
@@ -55,6 +57,7 @@ export function ProductDetailModal({
   if (!product) return null;
 
   const photoCredit = getPhotoCredit(product.id);
+  const storePhoto = getStorePhoto(product.id);
 
   const discount = getDiscountPercent(product.msrp, product.currentPrice);
   const savings = getSavingsAmount(product.msrp, product.currentPrice);
@@ -93,17 +96,20 @@ export function ProductDetailModal({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={getProductImageSrc(product)}
+                onError={(e) => handleProductImageError(e, product)}
                 alt={product.name}
                 className="modal-photo-img"
               />
             </div>
-            {photoCredit ? (
+            {storePhoto ? (
+              <p className="photo-credit">Product photo from {storePhoto.via}</p>
+            ) : photoCredit ? (
               <p className="photo-credit">
-                Photo:{' '}
+                {photoCredit.representative ? 'Representative photo by ' : 'Photo: '}
                 <a href={photoCredit.source} target="_blank" rel="noopener noreferrer">
                   {photoCredit.artist}
                 </a>{' '}
-                · {photoCredit.license} · Wikimedia Commons
+                · {photoCredit.license} · {photoCredit.via ?? 'Wikimedia Commons'}
               </p>
             ) : (
               <p className="photo-credit">Representative category photo</p>

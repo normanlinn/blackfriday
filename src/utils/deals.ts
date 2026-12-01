@@ -8,6 +8,7 @@ import type {
   UserPreferences,
 } from '../types/shopping';
 import { PRODUCT_PHOTOS, type ProductPhoto } from '../data/photos';
+import { STORE_PHOTOS, type StorePhoto } from '../data/storePhotos';
 
 const CATEGORY_IMAGE_MAP: Record<Category, string> = {
   'Skincare & Beauty': './products/skincare-beauty.jpg',
@@ -27,7 +28,8 @@ const CATEGORY_IMAGE_MAP: Record<Category, string> = {
 
 /**
  * Image for a product, in priority order: a user-supplied URL (custom items),
- * a vetted photo of the actual product, then the category photo.
+ * the retailer's official photo, a vetted freely licensed photo, then the
+ * category photo.
  */
 export function getProductImageSrc(
   product: Pick<ProductItem, 'id' | 'category' | 'imageUrl'>,
@@ -36,13 +38,38 @@ export function getProductImageSrc(
   if (custom && (custom.startsWith('http') || custom.startsWith('./') || custom.startsWith('/'))) {
     return custom;
   }
+  const store = STORE_PHOTOS[product.id];
+  if (store) return store.url;
+  return getLocalImageSrc(product);
+}
+
+/** Image bundled with the site: never depends on another server being up. */
+export function getLocalImageSrc(product: Pick<ProductItem, 'id' | 'category'>): string {
   const photo = PRODUCT_PHOTOS[product.id];
   if (photo) return `./products/items/${photo.file}`;
   return CATEGORY_IMAGE_MAP[product.category] ?? './products/tech-audio.jpg';
 }
 
+/**
+ * onError handler for product images: swap to the bundled image once, so a
+ * moved or blocked retailer photo never leaves a broken image behind.
+ */
+export function handleProductImageError(
+  event: { currentTarget: HTMLImageElement },
+  product: Pick<ProductItem, 'id' | 'category'>,
+): void {
+  const img = event.currentTarget;
+  if (img.dataset.fallback === '1') return;
+  img.dataset.fallback = '1';
+  img.src = getLocalImageSrc(product);
+}
+
 export function getPhotoCredit(productId: string): ProductPhoto | undefined {
   return PRODUCT_PHOTOS[productId];
+}
+
+export function getStorePhoto(productId: string): StorePhoto | undefined {
+  return STORE_PHOTOS[productId];
 }
 
 export function getDiscountPercent(msrp: number, currentPrice: number): number {
